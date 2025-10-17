@@ -1,11 +1,11 @@
 import "./App.css";
+import Weather from "./Weather";
 
 function App() {
   return (
     <div className="App">
       <div className="container">
-        <div className="btn btn-primary">Yes</div>
-        <h1>Hello React Weather App!</h1>
+        <Weather />
         <footer>
           This project was coded by <span> </span>
           <a
@@ -23,7 +23,7 @@ function App() {
           >
             Github
           </a>
-          , and hosted on <span> </span>
+          and hosted on <span> </span>
           <a
             href="https://reactweatherappprojec.netlify.app/"
             target="_blank"
