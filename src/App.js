@@ -24,6 +24,7 @@ function App() {
           >
             Github
           </a>
+          <span> </span>
           and hosted on <span> </span>
           <a
             href="https://reactweatherappprojec.netlify.app/"

@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import WeatherInfo from "./WeatherInfo";
+import WeatherForecast from "./WeatherForecast";
+import ErrorBoundary from "./ErrorBoundary";
 import axios from "axios";
 import "./Weather.css";
 
@@ -10,16 +12,16 @@ export default function Weather(props) {
   function handleResponse(response) {
     setWeatherData({
       ready: true,
-      coordinates: response.data.coord,
-      temperature: response.data.main.temp,
-      humidity: response.data.main.humidity,
-      date: new Date(response.data.dt * 1000),
-      description: response.data.weather[0].description,
-      icon: response.data.weather[0].icon,
+      coordinates: response.data.coordinates,
+      temperature: response.data.temperature.current,
+      humidity: response.data.temperature.humidity,
+      date: new Date(response.data.time * 1000),
+      description: response.data.condition.description,
+      icon: response.data.condition.icon,
       wind: response.data.wind.speed,
-      pressure: response.data.main.pressure,
-      feelLike: response.data.main.feels_like,
-      city: response.data.name,
+      pressure: response.data.temperature.pressure,
+      feelLike: response.data.temperature.feels_like,
+      city: response.data.city,
     });
   }
 
@@ -33,8 +35,8 @@ export default function Weather(props) {
   }
 
   function search() {
-    const apiKey = "ed238469f9b5e9d801834270e65449bc";
-    let apiUrl = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+    const apiKey = "abcf5d3b0bd02t169o09a45ab84f1629";
+    let apiUrl = `https://api.shecodes.io/weather/v1/current?query=${city}&key=${apiKey}&units=metric`;
     axios.get(apiUrl).then(handleResponse);
   }
 
@@ -62,10 +64,18 @@ export default function Weather(props) {
           </div>
         </form>
         <WeatherInfo data={weatherData} />
+        <ErrorBoundary>
+          <WeatherForecast coordinates={weatherData.coordinates} />
+        </ErrorBoundary>
       </div>
     );
   } else {
     search();
-    return "The App is loading, please wait...";
+    return (
+      <div>
+        <h1>React Weather App</h1>
+        <h3>Please wait, App is loading</h3>
+      </div>
+    );
   }
 }
