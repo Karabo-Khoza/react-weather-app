@@ -34,7 +34,7 @@ export default function Weather(props) {
 
   function search() {
     const apiKey = "ed238469f9b5e9d801834270e65449bc";
-    let apiUrl = `http://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+    let apiUrl = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
     axios.get(apiUrl).then(handleResponse);
   }
 
